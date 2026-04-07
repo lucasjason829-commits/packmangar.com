@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Pack HQs — 70.000 Raridades</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1295363625871424');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1295363625871424&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- DNS prefetch para domínio das imagens -->
+<link rel="dns-prefetch" href="https://metodotripe.shop">
+<link rel="preconnect" href="https://metodotripe.shop" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Fontes só com pesos usados -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Pré-carrega as 5 imagens do fan (above-the-fold) -->
+<link rel="preload" as="image" href="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-18.png">
+<link rel="preload" as="image" href="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-23.png">
+<link rel="preload" as="image" href="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-24.png">
+<link rel="preload" as="image" href="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-49.png">
+<link rel="preload" as="image" href="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-48.png">
+
+<style>
+/* ── RESET & VARS ── */
+:root{
+  --bg:#080808; --bg2:#0d0d0d; --bg3:#111;
+  --green:#00e676; --green2:#69ff47; --greend:#00a152;
+  --gold:#ffd600; --gold2:#ffe566;
+  --text:#f0f0f0; --muted:#666; --card:#111;
+  --r:16px; /* border-radius padrão */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  /* evita scroll lateral no iOS */
+  width:100%; max-width:100vw;
+}
+img{display:block;max-width:100%;height:auto;border:0}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+
+/* Grain — GPU layer isolado */
+.grain{
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:.25;
+  will-change:transform; /* promove para camada GPU */
+}
+
+/* ── BARRA TOPO ── */
+.top-bar{
+  background:linear-gradient(90deg,#005bea,#0075ff,#005bea);
+  padding:10px 16px; text-align:center;
+  font-size:.75rem; font-weight:700; letter-spacing:1px; color:#fff;
+  position:relative; z-index:10;
+  /* iOS notch */
+  padding-top:calc(10px + env(safe-area-inset-top,0px));
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative; min-height:100svh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start;
+  padding:clamp(28px,5vw,48px) clamp(16px,5vw,24px) 20px;
+  text-align:center; overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,230,118,.09) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 30% at 80% 90%,rgba(255,214,0,.06) 0%,transparent 60%),
+    var(--bg);
+  z-index:0;
+}
+
+/* Halftone — conteúdo-paint offscreen */
+.hero-hq-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.hero-hq-bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(0,230,118,.18) 1px,transparent 1px);
+  background-size:18px 18px;opacity:.3;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black 30%,transparent 80%);
+}
+.hq-burst{
+  position:absolute;top:10%;left:50%;transform:translateX(-50%);
+  width:min(340px,90vw);height:min(340px,90vw);
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(255,214,0,.07) 8deg,transparent 9deg,rgba(255,214,0,.07) 17deg,transparent 18deg,rgba(255,214,0,.07) 26deg,transparent 27deg,rgba(255,214,0,.07) 35deg,transparent 36deg,rgba(255,214,0,.07) 44deg,transparent 45deg,rgba(255,214,0,.07) 53deg,transparent 54deg,rgba(255,214,0,.07) 62deg,transparent 63deg,rgba(255,214,0,.07) 71deg,transparent 72deg,rgba(255,214,0,.07) 80deg,transparent 81deg,rgba(255,214,0,.07) 89deg,transparent 90deg,rgba(255,214,0,.07) 98deg,transparent 99deg,rgba(255,214,0,.07) 107deg,transparent 108deg,rgba(255,214,0,.07) 116deg,transparent 117deg,rgba(255,214,0,.07) 125deg,transparent 126deg,rgba(255,214,0,.07) 134deg,transparent 135deg,rgba(255,214,0,.07) 143deg,transparent 144deg,rgba(255,214,0,.07) 152deg,transparent 153deg,rgba(255,214,0,.07) 161deg,transparent 162deg,rgba(255,214,0,.07) 170deg,transparent 171deg,rgba(255,214,0,.07) 179deg,transparent 180deg,rgba(255,214,0,.07) 188deg,transparent 189deg,rgba(255,214,0,.07) 197deg,transparent 198deg,rgba(255,214,0,.07) 206deg,transparent 207deg,rgba(255,214,0,.07) 215deg,transparent 216deg,rgba(255,214,0,.07) 224deg,transparent 225deg,rgba(255,214,0,.07) 233deg,transparent 234deg,rgba(255,214,0,.07) 242deg,transparent 243deg,rgba(255,214,0,.07) 251deg,transparent 252deg,rgba(255,214,0,.07) 260deg,transparent 261deg,rgba(255,214,0,.07) 269deg,transparent 270deg,rgba(255,214,0,.07) 278deg,transparent 279deg,rgba(255,214,0,.07) 287deg,transparent 288deg,rgba(255,214,0,.07) 296deg,transparent 297deg,rgba(255,214,0,.07) 305deg,transparent 306deg,rgba(255,214,0,.07) 314deg,transparent 315deg,rgba(255,214,0,.07) 323deg,transparent 324deg,rgba(255,214,0,.07) 332deg,transparent 333deg,rgba(255,214,0,.07) 341deg,transparent 342deg,rgba(255,214,0,.07) 350deg,transparent 351deg,rgba(255,214,0,.07) 359deg);
+  border-radius:50%;
+  animation:burst-spin 30s linear infinite;
+  will-change:transform;
+}
+@keyframes burst-spin{to{transform:translateX(-50%) rotate(360deg)}}
+
+.hq-ono{position:absolute;font-family:'Montserrat',sans-serif;font-weight:900;text-transform:uppercase;pointer-events:none;user-select:none;opacity:0;animation:ono-float 6s ease-in-out infinite}
+.hq-ono-1{font-size:clamp(1.8rem,7vw,2.8rem);color:rgba(255,214,0,.12);top:4%;left:-4%;transform:rotate(-18deg);animation-delay:0s}
+.hq-ono-2{font-size:clamp(1.3rem,5vw,2rem);color:rgba(0,230,118,.1);top:8%;right:-2%;transform:rotate(12deg);animation-delay:1.5s}
+.hq-ono-3{font-size:clamp(1rem,4vw,1.5rem);color:rgba(255,214,0,.08);top:44%;left:-6%;transform:rotate(-8deg);animation-delay:3s}
+.hq-ono-4{font-size:clamp(1.1rem,4.5vw,1.8rem);color:rgba(0,230,118,.07);top:38%;right:-5%;transform:rotate(16deg);animation-delay:4.5s}
+@keyframes ono-float{0%{opacity:0;transform:translateY(6px) rotate(var(--r,-18deg))}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-6px) rotate(var(--r,-18deg))}}
+.hq-panel-border{position:absolute;top:6px;left:6px;right:6px;height:56%;border:2px solid rgba(255,214,0,.06);border-radius:4px;pointer-events:none}
+
+.hero-glow{
+  position:absolute;width:min(300px,80vw);height:min(300px,80vw);border-radius:50%;
+  background:radial-gradient(circle,rgba(0,230,118,.14) 0%,transparent 70%);
+  top:-80px;left:50%;transform:translateX(-50%);
+  animation:glow-pulse 4s ease-in-out infinite;z-index:0;
+  will-change:transform,opacity;
+}
+@keyframes glow-pulse{0%,100%{opacity:.5;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.15)}}
+
+/* ── HEADLINE ── */
+.headline{
+  position:relative;z-index:1;
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(1.45rem,5.5vw,2.4rem);
+  font-weight:900;line-height:1.2;letter-spacing:-.3px;
+  margin-bottom:10px;max-width:min(400px,100%);
+}
+.headline .hl-gold{color:var(--gold)}
+
+.subheadline{
+  position:relative;z-index:1;
+  font-size:clamp(.8rem,2.8vw,.95rem);
+  font-weight:400;color:#999;
+  max-width:min(380px,100%);line-height:1.9;margin-bottom:8px;
+}
+.subheadline strong{color:var(--text);font-weight:700}
+
+/* ── FAN ── */
+.mockup-scene{
+  position:relative;z-index:1;
+  width:100%;height:clamp(320px,70vw,400px);
+  margin:-10px auto clamp(28px,5vw,40px);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:16px;
+  /* contain evita reflow */
+  contain:layout;
+}
+.mockup-badge{
+  position:absolute;top:10px;right:14px;
+  background:var(--green);color:#000;
+  font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 11px;border-radius:100px;
+  box-shadow:0 4px 20px rgba(0,230,118,.45);z-index:20;
+}
+.fan-wrap{position:relative;width:clamp(160px,45vw,200px);height:clamp(240px,65vw,300px)}
+.fan-card{
+  position:absolute;bottom:0;left:0;
+  width:clamp(148px,42vw,186px);height:clamp(220px,60vw,268px);
+  border-radius:var(--r);overflow:hidden;
+  border:2px solid rgba(0,230,118,.5);
+  box-shadow:0 16px 50px rgba(0,0,0,.75);
+  transform-origin:bottom center;
+  opacity:0;transform:translateY(140%) rotate(0deg);
+  will-change:transform,opacity;
+  background:linear-gradient(160deg,#1a2a1a,#0a120a);
+  /* GPU layer */
+  backface-visibility:hidden;
+}
+.fan-card img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.9) contrast(1.08) saturate(1.1);
+  transition:opacity .45s ease;
+  /* evita layout shift */
+  aspect-ratio:186/268;
+}
+.fan-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.fan-card.animate{animation:fan-rise .75s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fan-rise{0%{opacity:0;transform:translateY(140%) rotate(var(--rot-start))}55%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(var(--rot-end))}}
+.fan-card:nth-child(1){--rot-start:-44deg;--rot-end:-34deg;z-index:1;animation-delay:.05s}
+.fan-card:nth-child(2){--rot-start:-24deg;--rot-end:-17deg;z-index:2;animation-delay:.16s}
+.fan-card:nth-child(3){--rot-start:-4deg;--rot-end:0deg;z-index:5;animation-delay:.27s}
+.fan-card:nth-child(4){--rot-start:16deg;--rot-end:17deg;z-index:2;animation-delay:.38s}
+.fan-card:nth-child(5){--rot-start:36deg;--rot-end:34deg;z-index:1;animation-delay:.49s}
+.fan-card:nth-child(3){
+  width:clamp(158px,45vw,200px);height:clamp(230px,63vw,284px);left:-7px;
+  border-color:rgba(0,230,118,.75);
+  box-shadow:0 20px 60px rgba(0,230,118,.3);
+  background:linear-gradient(160deg,#1f301f,#0d1a0d);
+  animation:fan-rise .75s cubic-bezier(.16,1,.3,1) .27s forwards,fan-float 3.8s ease-in-out 1.2s infinite;
+}
+@keyframes fan-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(0deg)}}
+.fan-glow{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  width:240px;height:36px;
+  background:radial-gradient(ellipse,rgba(0,230,118,.45) 0%,transparent 70%);
+  filter:blur(12px);animation:fan-glow-p 3.5s ease-in-out infinite;pointer-events:none;
+}
+@keyframes fan-glow-p{0%,100%{opacity:.5;width:200px}50%{opacity:1;width:260px}}
+
+/* ── CTA ── */
+.cta-btn{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--green),var(--greend));
+  color:#000;font-family:'Montserrat',sans-serif;
+  font-size:clamp(.95rem,3.5vw,1.05rem);font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:18px clamp(20px,5vw,36px);border-radius:14px;
+  /* área de toque mínima 48px */
+  min-height:52px;
+  box-shadow:0 8px 32px rgba(0,230,118,.4);
+  animation:cta-pulse 2.4s ease-in-out infinite;
+  transition:transform .15s;width:100%;max-width:min(360px,100%);
+  /* sem delay de 300ms no iOS */
+  touch-action:manipulation;
+}
+.cta-btn:active{transform:scale(.97)}
+@keyframes cta-pulse{0%,100%{box-shadow:0 8px 32px rgba(0,230,118,.4),0 0 0 0 rgba(0,230,118,.2)}50%{box-shadow:0 8px 42px rgba(0,230,118,.6),0 0 0 14px rgba(0,230,118,0)}}
+.cta-sub{font-size:11px;color:var(--muted);margin-top:10px;letter-spacing:.5px;position:relative;z-index:1}
+
+/* ── TICKER ── */
+.ticker-x-wrap{
+  position:relative;width:100vw;left:50%;transform:translateX(-50%);
+  height:100px;margin-top:28px;z-index:1;pointer-events:none;overflow:hidden;
+}
+.ticker-band{
+  position:absolute;left:-60%;width:220%;
+  padding:8px 0;display:flex;overflow:hidden;white-space:nowrap;
+}
+.ticker-band-1{top:20px;transform:rotate(-8deg);border-top:1px solid rgba(0,230,118,.5);border-bottom:1px solid rgba(0,230,118,.5);background:rgba(0,230,118,.04);z-index:2}
+.ticker-band-2{top:52px;transform:rotate(8deg);border-top:1px solid rgba(0,230,118,.25);border-bottom:1px solid rgba(0,230,118,.25);z-index:1}
+.ticker-band .ticker-track{display:flex;width:max-content;flex-shrink:0;will-change:transform}
+.ticker-band-1 .ticker-track{animation:tick-scroll 18s linear infinite}
+.ticker-band-2 .ticker-track{animation:tick-scroll-r 22s linear infinite}
+@keyframes tick-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes tick-scroll-r{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 20px;white-space:nowrap;flex-shrink:0}
+.t-name{font-family:'Montserrat',sans-serif;font-size:clamp(.85rem,3vw,1rem);font-weight:800;color:#c8ffd6;letter-spacing:3px;text-transform:uppercase}
+.t-sep{color:rgba(0,230,118,.5);font-size:10px;padding-left:6px}
+
+/* ── SECTIONS ── */
+section{padding:clamp(44px,8vw,64px) clamp(16px,5vw,20px);position:relative}
+.section-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.section-title{font-family:'Montserrat',sans-serif;font-size:clamp(1.4rem,5.5vw,2.1rem);font-weight:900;line-height:1.2;margin-bottom:8px}
+.section-sub{font-size:clamp(.82rem,2.8vw,.88rem);color:var(--muted);margin-bottom:32px;line-height:1.65}
+
+/* ── SOCIAL PROOF ── */
+.social-proof{background:var(--bg2);padding:18px clamp(12px,4vw,20px);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.sp-inner{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,24px);flex-wrap:wrap}
+.sp-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sp-num{font-family:'Montserrat',sans-serif;font-size:clamp(1.15rem,4vw,1.3rem);font-weight:800;color:var(--text)}
+.sp-label{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.sp-divider{width:1px;height:34px;background:rgba(255,255,255,.07)}
+
+/* ── CARROSSEL ── */
+.exemplos-section{
+  background:var(--bg2);padding:clamp(40px,7vw,56px) 0 clamp(44px,7vw,60px);
+  overflow:hidden;position:relative;
+  contain:layout;
+}
+.exemplos-section::before,.exemplos-section::after{
+  content:'';position:absolute;top:0;bottom:0;width:clamp(30px,8vw,60px);z-index:10;pointer-events:none;
+}
+.exemplos-section::before{left:0;background:linear-gradient(90deg,var(--bg2),transparent)}
+.exemplos-section::after{right:0;background:linear-gradient(-90deg,var(--bg2),transparent)}
+.exemplos-header{text-align:center;padding:0 clamp(14px,4vw,20px);margin-bottom:clamp(20px,4vw,28px)}
+.exemplos-header .section-label{color:var(--green)}
+.exemplos-header .section-title{font-family:'Montserrat',sans-serif;font-size:clamp(1.3rem,5vw,1.9rem);font-weight:900}
+.exemplos-header .section-title span{color:var(--gold)}
+.exemplos-header p{font-size:clamp(.75rem,2.5vw,.85rem);color:var(--muted);margin-top:6px}
+
+.carousel-outer{position:relative;width:100%;overflow:hidden;cursor:pointer;user-select:none;touch-action:pan-y}
+.carousel-track{
+  display:flex;gap:clamp(8px,2vw,12px);width:max-content;
+  animation:car-scroll 28s linear infinite;
+  will-change:transform;
+}
+@keyframes car-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.car-item{
+  flex-shrink:0;width:clamp(110px,30vw,140px);aspect-ratio:2/3;
+  border-radius:12px;overflow:hidden;
+  border:1px solid rgba(0,230,118,.2);
+  box-shadow:0 8px 30px rgba(0,0,0,.6);
+  background:#111;position:relative;
+  contain:layout paint;
+}
+.car-item img{width:100%;height:100%;object-fit:cover;display:block}
+.car-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.4) 100%);pointer-events:none}
+.pause-hint{text-align:center;margin-top:clamp(10px,2vw,16px);font-size:.72rem;color:var(--muted);letter-spacing:1px;transition:color .3s}
+.pause-hint.is-paused{color:var(--green)}
+
+/* ── BENEFÍCIOS ── */
+.benefits-section{background:var(--bg)}
+.benefits-section .inner{max-width:480px;margin:0 auto}
+.benefit-item{display:flex;gap:clamp(12px,3vw,16px);align-items:flex-start;padding:clamp(14px,3vw,20px) 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.benefit-item:last-child{border-bottom:none}
+.benefit-icon{
+  width:clamp(38px,9vw,44px);height:clamp(38px,9vw,44px);border-radius:12px;
+  background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(16px,4.5vw,20px);flex-shrink:0;
+}
+.benefit-text h4{font-size:clamp(.86rem,3vw,.92rem);font-weight:700;margin-bottom:3px}
+.benefit-text p{font-size:clamp(.76rem,2.5vw,.8rem);color:var(--muted);line-height:1.55}
+
+/* ── ACERVO ── */
+.acervo-section{background:var(--bg3);padding:clamp(44px,7vw,60px) clamp(14px,4vw,20px) clamp(48px,7vw,64px);position:relative}
+.acervo-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,230,118,.3),transparent)}
+.acervo-inner{max-width:480px;margin:0 auto}
+.acervo-title{font-family:'Montserrat',sans-serif;font-size:clamp(1.45rem,5.5vw,2.2rem);font-weight:900;line-height:1.2;text-align:center;margin-bottom:clamp(22px,4vw,32px)}
+.acervo-title span{color:var(--green)}
+.acervo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2.5vw,12px)}
+.acervo-card{
+  background:#141414;border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r);padding:clamp(12px,3vw,16px) clamp(10px,3vw,14px) clamp(14px,3.5vw,18px);
+  position:relative;overflow:hidden;transition:border-color .3s;
+  contain:layout paint;
+}
+.acervo-card:hover{border-color:rgba(0,230,118,.3)}
+.acervo-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.025) 0%,transparent 60%);pointer-events:none}
+.acervo-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:rgba(0,230,118,.5);border-radius:var(--r) var(--r) 0 0}
+.acervo-card.ac-hot::after{background:rgba(255,45,85,.6)}
+.acervo-card.ac-gold::after{background:rgba(255,214,0,.6)}
+.ac-header{display:flex;align-items:center;gap:clamp(6px,2vw,8px);margin-bottom:clamp(8px,2vw,12px)}
+.ac-icon{font-size:clamp(1.1rem,4vw,1.3rem);width:clamp(28px,7vw,32px);height:clamp(28px,7vw,32px);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border-radius:8px;flex-shrink:0}
+.ac-name{font-family:'Montserrat',sans-serif;font-size:clamp(.68rem,2.2vw,.78rem);font-weight:800;color:var(--text);line-height:1.2;text-transform:uppercase;letter-spacing:.5px}
+.acervo-card.ac-hot .ac-name{color:#ff6b85}
+.acervo-card.ac-gold .ac-name{color:var(--gold)}
+.ac-list{list-style:none;display:flex;flex-direction:column;gap:clamp(4px,1.5vw,6px)}
+.ac-list li{font-size:clamp(.66rem,2vw,.72rem);color:#888;line-height:1.4;padding-left:10px;position:relative}
+.ac-list li::before{content:'·';position:absolute;left:2px;color:var(--green);font-weight:700}
+.acervo-card.ac-hot .ac-list li::before{color:#ff2d55}
+.acervo-card.ac-gold .ac-list li::before{color:var(--gold)}
+
+/* ── OFERTA ── */
+.offer-section{background:var(--bg3);text-align:center}
+.offer-section .inner{max-width:460px;margin:0 auto}
+.offer-section .section-label{color:var(--green)}
+.offer-card{
+  background:var(--card);border:1px solid rgba(0,230,118,.25);
+  border-radius:22px;padding:clamp(22px,5vw,28px) clamp(16px,4vw,22px) clamp(20px,5vw,24px);
+  position:relative;overflow:hidden;
+  box-shadow:0 0 60px rgba(0,230,118,.08);
+}
+.offer-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--gold),var(--green))}
+.offer-ribbon{position:absolute;top:16px;right:-26px;background:var(--green);color:#000;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 34px;transform:rotate(45deg)}
+.offer-title{font-family:'Montserrat',sans-serif;font-size:clamp(1.1rem,4vw,1.3rem);font-weight:800;margin-bottom:5px}
+.offer-sub{font-size:clamp(.75rem,2.5vw,.8rem);color:var(--muted);margin-bottom:24px}
+.price-old{font-size:clamp(.78rem,2.5vw,.83rem);color:var(--muted);text-decoration:line-through;margin-bottom:3px}
+.price-new{font-family:'Montserrat',sans-serif;font-size:clamp(2.4rem,9vw,2.8rem);font-weight:900;color:var(--text);line-height:1;margin-bottom:3px}
+.price-new span{font-size:clamp(1.1rem,3.5vw,1.3rem);color:var(--muted);font-weight:400}
+.price-tag{font-size:clamp(.7rem,2.2vw,.76rem);color:#4caf91;margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:5px}
+.scarcity-bar{width:100%;height:4px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.scarcity-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--green2));border-radius:99px;animation:scar-fill 2.5s ease forwards}
+@keyframes scar-fill{to{width:31%}}
+.scarcity-txt{font-size:.7rem;color:var(--muted);margin-bottom:20px;letter-spacing:.3px}
+.what-you-get{text-align:left;margin-bottom:24px}
+.what-item{display:flex;align-items:center;gap:9px;padding:clamp(6px,2vw,8px) 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:clamp(.78rem,2.5vw,.83rem)}
+.what-item:last-child{border-bottom:none}
+.what-item .check{color:var(--green);font-size:13px;flex-shrink:0}
+.buy-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;background:linear-gradient(135deg,var(--green),var(--greend));
+  color:#000;font-family:'Montserrat',sans-serif;
+  font-size:clamp(.9rem,3.2vw,1rem);font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:clamp(16px,4vw,19px);border-radius:12px;min-height:54px;
+  box-shadow:0 8px 30px rgba(0,230,118,.35);
+  animation:cta-pulse 2.4s ease-in-out infinite;transition:transform .15s;
+  touch-action:manipulation;
+}
+.buy-btn:active{transform:scale(.97)}
+.secure-badges{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,14px);margin-top:16px;flex-wrap:wrap}
+.sec-badge{display:flex;align-items:center;gap:5px;font-size:clamp(.65rem,2vw,.7rem);color:var(--muted)}
+
+.pattern-bg::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(0,230,118,.015) 0,rgba(0,230,118,.015) 1px,transparent 0,transparent 50%);background-size:20px 20px;pointer-events:none}
+
+/* ── FAQ ── */
+.faq-section{background:var(--bg2)}
+.faq-section .inner{max-width:480px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.06)}
+.faq-q{
+  width:100%;background:none;color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:clamp(.84rem,3vw,.9rem);font-weight:600;
+  text-align:left;padding:clamp(16px,3.5vw,18px) 0;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  cursor:pointer;line-height:1.4;min-height:48px;
+  touch-action:manipulation;
+}
+.faq-q .faq-arrow{font-size:17px;flex-shrink:0;color:var(--green);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-a{max-height:260px}
+.faq-a p{font-size:clamp(.78rem,2.5vw,.82rem);color:var(--muted);line-height:1.7;padding-bottom:18px}
+.faq-a p strong{color:var(--text)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg);
+  padding:clamp(20px,4vw,28px) clamp(16px,4vw,20px) calc(clamp(20px,4vw,28px) + var(--safe-bottom));
+  text-align:center;border-top:1px solid rgba(255,255,255,.04);
+}
+footer p{font-size:.7rem;color:var(--muted);line-height:1.8;max-width:360px;margin:0 auto}
+.footer-logo{font-family:'Montserrat',sans-serif;font-size:1rem;color:var(--green);margin-bottom:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- BARRA TOPO -->
+<div class="top-bar" role="banner">
+  🔥 Promoção só HOJE nesta página: <span id="topDate"></span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-hq-bg" aria-hidden="true">
+    <div class="hq-burst"></div>
+    <div class="hq-panel-border"></div>
+    <div class="hq-ono hq-ono-1" style="--r:-18deg">POW!</div>
+    <div class="hq-ono hq-ono-2" style="--r:12deg">BAM!</div>
+    <div class="hq-ono hq-ono-3" style="--r:-8deg">ZAP!</div>
+    <div class="hq-ono hq-ono-4" style="--r:16deg">KA-POW!</div>
+  </div>
+
+  <h1 class="headline">
+    Tenha acesso a <span class="hl-gold">+70k HQs, Mangás, Gibis, Revistas Antigas, Livros Raros</span> e <span class="hl-gold">Conteúdo +18</span> — vitalício e ilimitado.
+  </h1>
+
+  <div class="mockup-scene" aria-hidden="true">
+    <div class="mockup-badge">EXCLUSIVO</div>
+    <div class="fan-wrap" id="fanWrap">
+      <!-- fetchpriority nas 5 imagens do fan — carregam primeiro -->
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-18.png" alt="HQ 1" fetchpriority="high" decoding="async"/></div>
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-18.png" alt="HQ 2" fetchpriority="high" decoding="async"/></div>
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-23.png" alt="HQ 3" fetchpriority="high" decoding="async"/></div>
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-24.png" alt="HQ 4" fetchpriority="high" decoding="async"/></div>
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-49.png" alt="HQ 5" fetchpriority="high" decoding="async"/></div>
+    </div>
+    <div class="fan-glow"></div>
+  </div>
+
+  <a href="#oferta" class="cta-btn">⚡ QUERO ACESSO AGORA</a>
+  <p class="cta-sub">✅ Acesso imediato · Pagamento único · Leitura offline</p>
+
+  <div class="ticker-x-wrap" aria-hidden="true">
+    <div class="ticker-band ticker-band-1">
+      <div class="ticker-track">
+        <div class="ticker-item"><span class="t-name">3789 VENDAS HOJE</span><span class="t-sep">🔥</span></div>
+        <div class="ticker-item"><span class="t-name">ENTREGA IMEDIATA</span><span class="t-sep">⚡</span></div>
+        <div class="ticker-item"><span class="t-name">70.000 HQs</span><span class="t-sep">🔥</span></div>
+        <div class="ticker-item"><span class="t-name">3789 VENDAS HOJE</span><span class="t-sep">🔥</span></div>
+        <div class="ticker-item"><span class="t-name">ENTREGA IMEDIATA</span><span class="t-sep">⚡</span></div>
+        <div class="ticker-item"><span class="t-name">70.000 HQs</span><span class="t-sep">🔥</span></div>
+        <div class="ticker-item"><span class="t-name">3789 VENDAS HOJE</span><span class="t-sep">🔥</span></div>
+        <div class="ticker-item"><span class="t-name">ENTREGA IMEDIATA</span><span class="t-sep">⚡</span></div>
+        <div class="ticker-item"><span class="t-name">70.000 HQs</span><span class="t-sep">🔥</span></div>
+        <div class="ticker-item"><span class="t-name">3789 VENDAS HOJE</span><span class="t-sep">🔥</span></div>
+        <div class="ticker-item"><span class="t-name">ENTREGA IMEDIATA</span><span class="t-sep">⚡</span></div>
+        <div class="ticker-item"><span class="t-name">70.000 HQs</span><span class="t-sep">🔥</span></div>
+      </div>
+    </div>
+    <div class="ticker-band ticker-band-2">
+      <div class="ticker-track">
+        <div class="ticker-item"><span class="t-name">ACESSO VITALÍCIO</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">PAGAMENTO ÚNICO</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">LEITURA OFFLINE</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">ACESSO VITALÍCIO</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">PAGAMENTO ÚNICO</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">LEITURA OFFLINE</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">ACESSO VITALÍCIO</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">PAGAMENTO ÚNICO</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">LEITURA OFFLINE</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">ACESSO VITALÍCIO</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">PAGAMENTO ÚNICO</span><span class="t-sep">✦</span></div>
+        <div class="ticker-item"><span class="t-name">LEITURA OFFLINE</span><span class="t-sep">✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof" role="complementary">
+  <div class="sp-inner">
+    <div class="sp-item"><span class="sp-num">⭐ 4.9</span><span class="sp-label">Avaliação</span></div>
+    <div class="sp-divider"></div>
+    <div class="sp-item"><span class="sp-num">12k+</span><span class="sp-label">Leitores</span></div>
+    <div class="sp-divider"></div>
+    <div class="sp-item"><span class="sp-num">⚡ Imediato</span><span class="sp-label">Acesso</span></div>
+  </div>
+</div>
+
+<!-- CARROSSEL DE EXEMPLOS -->
+<section class="exemplos-section" id="exemplos">
+  <div class="exemplos-header">
+    <p class="section-label">👁️ prévia do acervo</p>
+    <h2 class="section-title">Veja alguns <span>exemplos</span></h2>
+    <p>Toque para pausar · toque novamente para continuar</p>
+  </div>
+  <div class="carousel-outer" id="carouselOuter" role="region" aria-label="Carrossel de exemplos">
+    <div class="carousel-track" id="carTrack">
+      <!-- imagens originais — lazy load -->
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-44.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-43.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-41.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-39.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-38.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-37.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-36.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-35.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-34.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-33.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-32.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-31.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-30.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-29.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-28.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-27.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-26.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-25.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-24.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-23.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-62.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-61.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-60.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-59.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-58.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-57.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-56.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-54.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-53.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-51.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-50.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-49.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-48.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-22.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-21.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-19.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <!-- duplicata para loop infinito sem jump -->
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-44.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-43.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-41.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-39.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-38.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-37.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-36.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-35.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-34.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-33.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-32.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-31.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-30.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-29.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-28.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-27.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-26.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-25.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-24.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-23.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-62.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-61.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-60.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-59.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-58.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-57.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-56.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-54.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-53.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-51.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-50.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-49.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-48.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-22.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-21.png" loading="lazy" decoding="async" alt="HQ"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-19.png" loading="lazy" decoding="async" alt="HQ"/></div>
+    </div>
+  </div>
+  <p class="pause-hint" id="pauseHint"><span>▶</span> toque para pausar</p>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="benefits-section">
+  <div class="inner">
+    <p class="section-label">✨ por que vale a pena</p>
+    <h2 class="section-title">Tudo que você<br>recebe ao comprar hoje</h2>
+    <p class="section-sub">Simples, rápido e 100% discreto.</p>
+    <div class="benefit-item"><div class="benefit-icon">📦</div><div class="benefit-text"><h4>Pack completo e inédito</h4><p>Todas as edições organizadas e prontas para abrir. Material original de época.</p></div></div>
+    <div class="benefit-item"><div class="benefit-icon">⚡</div><div class="benefit-text"><h4>Acesso imediato</h4><p>Pagou, já recebeu. Entrega automática em segundos, sem espera, sem fila.</p></div></div>
+    <div class="benefit-item"><div class="benefit-icon">🔒</div><div class="benefit-text"><h4>Compra 100% discreta</h4><p>Nenhum nome suspeito na fatura. Transação sigilosa do início ao fim.</p></div></div>
+    <div class="benefit-item"><div class="benefit-icon">📲</div><div class="benefit-text"><h4>Funciona em qualquer celular</h4><p>Android ou iPhone — acesse onde e quando quiser, sem restrição alguma.</p></div></div>
+    <div class="benefit-item"><div class="benefit-icon">📶</div><div class="benefit-text"><h4>Veja todo o conteúdo sem precisar de net</h4><p>Baixe uma vez e acesse offline para sempre. Sem internet, sem limitação.</p></div></div>
+    <div class="benefit-item"><div class="benefit-icon">♾️</div><div class="benefit-text"><h4>Acesso vitalício</h4><p>Guarde para sempre. Sem mensalidade, sem renovação, sem prazo de expiração.</p></div></div>
+  </div>
+</section>
+
+<!-- ACERVO -->
+<section class="acervo-section">
+  <div class="acervo-inner">
+    <p class="section-label" style="text-align:center">📚 o que você recebe</p>
+    <h2 class="acervo-title">O Maior Acervo<br>Digital do <span>Brasil</span></h2>
+    <div class="acervo-grid">
+      <div class="acervo-card"><div class="ac-header"><span class="ac-icon">📰</span><span class="ac-name">Revistas Antigas</span></div><ul class="ac-list"><li>Coleções completas das décadas de 50 a 90</li><li>Edições raras que marcaram época</li><li>Jornais e periódicos históricos digitalizados</li></ul></div>
+      <div class="acervo-card ac-hot"><div class="ac-header"><span class="ac-icon">🔥</span><span class="ac-name">Conteúdo Adulto</span></div><ul class="ac-list"><li>Mangás e HQs +18 com bônus</li><li>Sexy e Playboy completos</li><li>Material exclusivo de diversas épocas</li></ul></div>
+      <div class="acervo-card"><div class="ac-header"><span class="ac-icon">📖</span><span class="ac-name">Livros Ocultos</span></div><ul class="ac-list"><li>Obras raras e fora de catálogo</li><li>Livros secretos e edições proibidas</li><li>Títulos que você não encontra em lugar nenhum</li></ul></div>
+      <div class="acervo-card ac-gold"><div class="ac-header"><span class="ac-icon">🦸</span><span class="ac-name">+70 Mil HQs</span></div><ul class="ac-list"><li>Marvel, DC, Disney e muito mais</li><li>Coleções completas por personagem</li><li>Clássicos e edições especiais</li></ul></div>
+      <div class="acervo-card"><div class="ac-header"><span class="ac-icon">🐱</span><span class="ac-name">+7 Mil Gibis</span></div><ul class="ac-list"><li>Turma da Mônica e personagens nacionais</li><li>Clássicos dos anos 80 e 90</li><li>Edições especiais e raras</li></ul></div>
+      <div class="acervo-card"><div class="ac-header"><span class="ac-icon">⛩️</span><span class="ac-name">+10 Mil Mangás</span></div><ul class="ac-list"><li>Séries completas em alta qualidade (PDF)</li><li>Clássicos e lançamentos</li><li>Dos anos 70 até os dias atuais</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="offer-section pattern-bg" id="oferta">
+  <div class="inner">
+    <p class="section-label">⚡ condição especial</p>
+    <h2 class="section-title" style="font-family:'Montserrat',sans-serif;font-weight:900">Garanta agora<br>antes que encerre 🔥</h2>
+    <p class="section-sub">Vagas limitadas a este preço. Pagamento único — acesso vitalício.</p>
+    <div class="offer-card">
+      <div class="offer-ribbon">Oferta</div>
+      <div class="offer-title">Pack HQs — +70.000 Títulos</div>
+      <div class="offer-sub">Acesso completo ao maior acervo digital do Brasil</div>
+      <div class="scarcity-bar"><div class="scarcity-fill"></div></div>
+      <p class="scarcity-txt">🔴 Poucas vagas restantes neste preço</p>
+      <div class="price-old">De R$ 97,00 por apenas</div>
+      <div class="price-new"><span>R$</span>17<span>,00</span></div>
+      <div class="price-tag">✅ Você economiza R$ 80,00 hoje</div>
+      <div class="what-you-get">
+        <div class="what-item"><span class="check">🦸</span> +70.000 HQs Marvel, DC, Disney e mais</div>
+        <div class="what-item"><span class="check">🐱</span> +7.000 Gibis — Mônica, clássicos e raridades</div>
+        <div class="what-item"><span class="check">⛩️</span> +10.000 Mangás completos em PDF</div>
+        <div class="what-item"><span class="check">📰</span> Revistas antigas das décadas de 50 a 90</div>
+        <div class="what-item"><span class="check">🔥</span> Conteúdo adulto +18 exclusivo</div>
+        <div class="what-item"><span class="check">📖</span> Livros raros e edições fora de catálogo</div>
+        <div class="what-item"><span class="check">🔄</span> Atualização mensal com novos títulos</div>
+        <div class="what-item"><span class="check">♾️</span> Acesso vitalício — sem mensalidade</div>
+        <div class="what-item"><span class="check">⚡</span> Entrega imediata após pagamento</div>
+      </div>
+      <a href="https://pay.wiapy.com/9kuVXp3TWq" class="buy-btn" touch-action="manipulation">⚡ QUERO ACESSO AGORA — R$17,00</a>
+      <div class="secure-badges">
+        <div class="sec-badge">🔒 Pagamento seguro</div>
+        <div class="sec-badge">⚡ Acesso imediato</div>
+        <div class="sec-badge">📲 Leitura offline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo-section">
+  <div class="depo-inner">
+    <h2 class="depo-title">DEPOIMENTOS EM 2025:</h2>
+    <div class="depo-box">
+      <p class="depo-count">Mostrando 3 de 2.937 comentários</p>
+      <div class="depo-comment">
+        <div class="depo-avatar depo-av1"></div>
+        <div class="depo-body">
+          <p class="depo-name">Lucas Pereira disse:</p>
+          <p class="depo-text">Mano, isso aqui é um sonho kkkkk tô viciado nas HQs, leio TODO DIA! Já era meu tempo de ficar caçando uma por uma na internet. Agora tá tudo no esquema. 🔥</p>
+          <p class="depo-actions">Responder · Curtir · <span>agora</span></p>
+        </div>
+      </div>
+      <div class="depo-comment">
+        <div class="depo-avatar depo-av2"></div>
+        <div class="depo-body">
+          <p class="depo-name">Guilherme Souza disse:</p>
+          <p class="depo-text">Cara... vocês entregaram tudo! Tô impressionado com a organização. Nunca vi tanto conteúdo bom num lugar só. Parabéns mesmo 🙌</p>
+          <p class="depo-actions">Responder · Curtir · <span>52 min</span></p>
+        </div>
+      </div>
+      <div class="depo-comment">
+        <div class="depo-avatar depo-av3"></div>
+        <div class="depo-body">
+          <p class="depo-name">Rafael Oliveira disse:</p>
+          <p class="depo-text">Pessoal, isso é OURO! Tenho mangás raros aqui que eu procurava há anos. A seção de revistas antigas então... minha nostalgia tá nas alturas! Recomendo demais 👏</p>
+          <p class="depo-actions">Responder · Curtir · <span>3h</span></p>
+        </div>
+      </div>
+      <p class="depo-fb-note"><em>Você deve estar logado no facebook para comentar.</em></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.depo-section{background:var(--bg2);padding:clamp(40px,7vw,56px) clamp(16px,5vw,20px)}
+.depo-inner{max-width:480px;margin:0 auto}
+.depo-title{font-family:'Montserrat',sans-serif;font-size:clamp(1.3rem,5vw,1.8rem);font-weight:900;color:#1877f2;text-align:center;margin-bottom:clamp(18px,4vw,24px);letter-spacing:.5px}
+.depo-box{background:#fff;border-radius:12px;padding:clamp(14px,4vw,20px);box-shadow:0 4px 24px rgba(0,0,0,.25)}
+.depo-count{font-size:.75rem;color:#65676b;margin-bottom:16px}
+.depo-comment{display:flex;gap:10px;margin-bottom:18px}
+.depo-comment:last-of-type{margin-bottom:0}
+.depo-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:#ccc center/cover no-repeat}
+.depo-av1{background-image:url('https://i.pravatar.cc/80?img=11')}
+.depo-av2{background-image:url('https://i.pravatar.cc/80?img=52')}
+.depo-av3{background-image:url('https://i.pravatar.cc/80?img=68')}
+.depo-body{flex:1;background:#f0f2f5;border-radius:10px;padding:10px 12px}
+.depo-name{font-size:.8rem;font-weight:700;color:#1877f2;margin-bottom:3px}
+.depo-text{font-size:.82rem;color:#050505;line-height:1.5;margin-bottom:6px}
+.depo-actions{font-size:.72rem;color:#65676b}
+.depo-actions span{font-weight:600}
+.depo-fb-note{text-align:center;font-size:.72rem;color:#65676b;margin-top:18px;padding-top:14px;border-top:1px solid #e4e6eb}
+</style>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="inner">
+    <p class="section-label">❓ dúvidas frequentes</p>
+    <h2 class="section-title">Perguntas &<br><em style="color:var(--green)">Respostas</em></h2>
+    <p class="section-sub">Tudo o que você precisa saber antes de garantir o seu acesso.</p>
+    <div class="faq-item"><button class="faq-q">Como recebo o acesso após o pagamento?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>O acesso é <strong>100% automático e imediato</strong>. Assim que o pagamento for confirmado, você recebe o link direto no seu e-mail e/ou WhatsApp. Sem espera, sem intermediários.</p></div></div>
+    <div class="faq-item"><button class="faq-q">São realmente +70.000 HQs, mangás e gibis?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Sim. O acervo conta com <strong>mais de 70.000 HQs</strong>, 10.000 mangás, 7.000 gibis, além de revistas antigas, livros raros e conteúdo adulto +18 — tudo organizado e pronto para baixar.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Precisa de internet para ler?<span class="faq-arrow">▾</span></button><div class="faq-a"><p><strong>Não.</strong> Após baixar os arquivos, você lê completamente offline — no celular, tablet ou computador. Sem precisar de conexão nenhuma.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Em quais dispositivos posso acessar?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Funciona em <strong>qualquer dispositivo</strong>: Android, iPhone, tablet ou computador. Arquivos em PDF, compatível com qualquer leitor gratuito.</p></div></div>
+    <div class="faq-item"><button class="faq-q">O acesso realmente é vitalício?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Sim. Você paga <strong>uma única vez</strong> e o acesso é seu para sempre. Sem mensalidade, sem renovação, sem prazo de expiração.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Como funcionam as atualizações mensais?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Todo mês novos títulos são adicionados ao acervo <strong>sem custo extra</strong>. Você recebe automaticamente no mesmo link de acesso.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Qual a forma de pagamento aceita?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Aceitamos <strong>PIX, cartão de crédito e débito</strong>. Ambiente 100% seguro e criptografado. No PIX o acesso é liberado em segundos.</p></div></div>
+    <div class="faq-item"><button class="faq-q">E se eu não receber o acesso?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Em casos raros de falha técnica, nosso suporte responde em <strong>até 1 hora</strong>. Você nunca ficará sem o que pagou.</p></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Pack HQs</div>
+  <p>© 2025 · Todos os direitos reservados · Política de privacidade</p>
+</footer>
+
+<script>
+/* ── Tudo em defer natural — script no fim do body ── */
+
+/* Data barra topo */
+document.getElementById('topDate').textContent =
+  new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
+
+/* ── FAN — requestIdleCallback para não bloquear LCP ── */
+function initFan() {
+  const cards = document.querySelectorAll('.fan-card');
+  /* Anime no próximo frame após paint */
+  requestAnimationFrame(() => {
+    setTimeout(() => cards.forEach(c => c.classList.add('animate')), 60);
+  });
+
+  const images = [
+    'https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-18.png',
+    'https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-23.png',
+    'https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-24.png',
+    'https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-49.png',
+    'https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-48.png',
+    'https://metodotripe.shop/wp-content/uploads/2026/04/Screenshot-22.png'
+  ];
+  const idx = [0, 0, 2, 3, 4];
+  /* Cache de imagens pré-carregadas */
+  const cache = {};
+  images.forEach(src => { const i = new Image(); i.src = src; cache[src] = i; });
+
+  function swapCard(ci) {
+    const card = cards[ci]; if (!card) return;
+    const img = card.querySelector('img');
+    idx[ci] = (idx[ci] + 1) % images.length;
+    const src = images[idx[ci]];
+    const preload = cache[src] || new Image();
+    cache[src] = preload;
+    preload.src = src;
+    const doSwap = () => {
+      img.style.opacity = '0';
+      setTimeout(() => { img.src = src; img.style.opacity = '1'; }, 420);
+    };
+    preload.complete ? doSwap() : (preload.onload = doSwap);
+  }
+
+  /* Só inicia troca após animação de entrada e idle */
+  setTimeout(() => {
+    let q = [];
+    function next() {
+      if (!q.length) q = [0,1,2,3,4].sort(() => Math.random()-.5);
+      swapCard(q.pop());
+      setTimeout(next, 1800 + Math.random()*1000);
+    }
+    /* requestIdleCallback — troca só quando CPU estiver livre */
+    ('requestIdleCallback' in window)
+      ? requestIdleCallback(next, {timeout:3000})
+      : setTimeout(next, 200);
+  }, 1400);
+}
+
+/* ── Carrossel pausável ── */
+function initCarousel() {
+  const outer = document.getElementById('carouselOuter');
+  const track = document.getElementById('carTrack');
+  const hint  = document.getElementById('pauseHint');
+  if (!outer || !track) return;
+  let paused = false;
+  outer.addEventListener('click', () => {
+    paused = !paused;
+    track.style.animationPlayState = paused ? 'paused' : 'running';
+    hint.innerHTML = paused
+      ? '<span>⏸</span> pausado · toque para continuar'
+      : '<span>▶</span> toque para pausar';
+    hint.classList.toggle('is-paused', paused);
+  }, {passive:true});
+
+  /* Pausa quando página perde foco — economiza bateria */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      track.style.animationPlayState = 'paused';
+    } else if (!paused) {
+      track.style.animationPlayState = 'running';
+    }
+  });
+}
+
+/* ── FAQ accordion ── */
+function initFaq() {
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }, {passive:true});
+  });
+}
+
+/* ── Smooth anchor ── */
+function initAnchors() {
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+}
+
+/* ── Inicializa tudo via requestIdleCallback para não bloquear ── */
+if ('requestIdleCallback' in window) {
+  requestIdleCallback(() => { initFan(); initCarousel(); initFaq(); initAnchors(); }, {timeout:2000});
+} else {
+  /* fallback para browsers sem rIC */
+  window.addEventListener('load', () => {
+    setTimeout(() => { initFan(); initCarousel(); initFaq(); initAnchors(); }, 100);
+  });
+}
+</script>
+</body>
+</html>
